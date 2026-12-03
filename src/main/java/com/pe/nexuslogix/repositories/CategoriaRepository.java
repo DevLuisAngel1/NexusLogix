@@ -13,7 +13,7 @@ public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
 
     Optional<Categoria> findByNombreIgnoreCase(String nombre);
 
-    @Query(value = "SELECT * FROM categorias WHERE estado = 'ACTIVO' OR estado = '1' OR estado = 'true' OR estado = 1", nativeQuery = true)
+    @Query(value = "SELECT * FROM categorias WHERE estado IN ('ACTIVO', '1', 'true')", nativeQuery = true)
     List<Categoria> findByEstadoTrue();
 
     boolean existsByNombreIgnoreCase(String nombre);

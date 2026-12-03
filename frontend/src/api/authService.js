@@ -66,8 +66,8 @@ export const authService = {
       return {
         totalProductos: productosRes.status === 'fulfilled' ? totalProductos : 0,
         totalStockBajo,
-        totalPedidosPendientes: totalPedidosPendientes || pedidos.length,
-        totalDespachosEnCurso: totalDespachosEnCurso || despachos.length,
+        totalPedidosPendientes,
+        totalDespachosEnCurso,
         pedidos,
         despachos,
       };

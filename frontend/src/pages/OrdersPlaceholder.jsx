@@ -178,8 +178,8 @@ export default function OrdersPlaceholder() {
           cabecera: { ...prev.cabecera, estado: newStatus },
         }));
       }
-    } catch {
-      alert('No se pudo actualizar el estado.');
+    } catch (err) {
+      alert(err.response?.data?.message || err.response?.data?.mensaje || 'No se pudo actualizar el estado.');
     } finally {
       setUpdatingStatus(false);
     }
@@ -256,8 +256,8 @@ export default function OrdersPlaceholder() {
       setOrderItems([]);
       setObservations('');
       alert(`¡Pedido ${codigoPedido} registrado exitosamente!`);
-    } catch {
-      alert('Error al registrar el pedido.');
+    } catch (err) {
+      alert(err.response?.data?.message || err.response?.data?.mensaje || 'Error al registrar el pedido.');
     } finally {
       setCreatingOrder(false);
     }

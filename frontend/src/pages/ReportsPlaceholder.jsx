@@ -85,13 +85,13 @@ export default function ReportsPlaceholder() {
     loadData();
   }, [loadData]);
 
-  // KPIs Globales
+  // KPIs Globales (excluye pedidos cancelados de la facturación)
   const totalFacturado = useMemo(() => {
-    return pedidos.reduce((acc, p) => acc + (Number(p.total) || 0), 0);
+    return pedidos.filter(p => p.estado !== 'CANCELADO').reduce((acc, p) => acc + (Number(p.total) || 0), 0);
   }, [pedidos]);
 
   const totalIgv = useMemo(() => {
-    return pedidos.reduce((acc, p) => acc + (Number(p.igv) || 0), 0);
+    return pedidos.filter(p => p.estado !== 'CANCELADO').reduce((acc, p) => acc + (Number(p.igv) || 0), 0);
   }, [pedidos]);
 
   const valorInventario = useMemo(() => {

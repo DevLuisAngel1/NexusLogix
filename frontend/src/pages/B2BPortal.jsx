@@ -286,7 +286,7 @@ export default function B2BPortal() {
       }
     } catch (err) {
       console.error(err);
-      alert('Error al procesar el pedido. Comprueba la conexión con el backend.');
+      alert(err.response?.data?.message || err.response?.data?.mensaje || 'Error al procesar el pedido. Comprueba la conexión con el backend.');
     } finally {
       setSubmittingOrder(false);
     }

@@ -38,3 +38,8 @@ frontend/dist/
 
 ### Log files ###
 *.log
+
+### Environment secrets ###
+.env
+.env.local
+.env.*.local

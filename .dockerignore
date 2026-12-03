@@ -1,0 +1,15 @@
+# Exclude frontend, build outputs, docs and git metadata from Docker context
+frontend/
+target/
+docs/
+.git/
+.github/
+.vscode/
+*.md
+*.log
+*.pptx
+*.docx
+*.png
+*.jpg
+.env
+.env.*

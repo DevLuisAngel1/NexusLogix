@@ -225,8 +225,8 @@ export default function DispatchPlaceholder() {
       setGuiaRemision('');
       setObservaciones('');
       alert(`¡Guía de Remisión ${codigoGuia} emitida con éxito! El pedido pasa a estado EN RUTA.`);
-    } catch {
-      alert('Error al emitir el despacho. Comprueba que el pedido no tenga ya un despacho asignado.');
+    } catch (err) {
+      alert(err.response?.data?.message || err.response?.data?.mensaje || 'Error al emitir el despacho. Comprueba que el pedido no tenga ya un despacho asignado.');
     } finally {
       setCreatingDispatch(false);
     }
@@ -261,8 +261,8 @@ export default function DispatchPlaceholder() {
       setConformidadText('');
       setDeliveryObs('');
       alert('¡Despacho marcado como ENTREGADO conforme!');
-    } catch {
-      alert('Error al registrar la conformidad de entrega.');
+    } catch (err) {
+      alert(err.response?.data?.message || err.response?.data?.mensaje || 'Error al registrar la conformidad de entrega.');
     } finally {
       setSubmittingDelivery(false);
     }

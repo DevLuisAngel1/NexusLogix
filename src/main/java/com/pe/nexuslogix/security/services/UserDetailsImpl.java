@@ -44,8 +44,9 @@ public class UserDetailsImpl implements UserDetails {
 
     public static UserDetailsImpl build(User user) {
         String roleName = (user.getRole() != null) ? user.getRole().getNombre() : "USER";
+        String authority = roleName.startsWith("ROLE_") ? roleName : "ROLE_" + roleName;
         List<GrantedAuthority> authorities = Collections.singletonList(
-                new SimpleGrantedAuthority("ROLE_" + roleName)
+                new SimpleGrantedAuthority(authority)
         );
 
         return new UserDetailsImpl(
