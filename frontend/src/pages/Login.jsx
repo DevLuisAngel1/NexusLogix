@@ -44,7 +44,7 @@ export default function Login() {
         setError('Credenciales inválidas. Verifica tu usuario y contraseña.');
       } else if (err.code === 'ERR_NETWORK') {
         console.error('Error de red al conectar con el backend:', err);
-        setError('No se pudo conectar con el servidor Spring Boot (puerto 8090). ¿Está iniciado?');
+        setError('No se pudo conectar con el servidor backend. Verifica tu conexión o si el servicio está iniciando.');
       } else {
         console.error('Error inesperado al iniciar sesión:', err);
         setError(serverMsg || 'Error inesperado al iniciar sesión.');
